@@ -37,7 +37,8 @@ def main(tickers=None, forecast_tickers=None):
                  "threshold": DOWNTURN_THRESHOLD, "horizon": DOWNTURN_HORIZON},
                 ARTIFACTS_DIR / "classifier.pkl")
 
-    forecast_tickers = forecast_tickers or tickers[:5]
+    if forecast_tickers is None:
+        forecast_tickers = tickers[:5]
     forecasts = {}
     for t in forecast_tickers:
         try:
