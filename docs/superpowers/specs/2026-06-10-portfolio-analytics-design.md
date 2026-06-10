@@ -2,7 +2,7 @@
 
 **Date:** 2026-06-10
 **Status:** Approved (design), pending implementation plan
-**Author:** Arjan Bathla (with Claude Code)
+**Author:** Arjan Bathla
 
 ## 1. Purpose & framing
 
