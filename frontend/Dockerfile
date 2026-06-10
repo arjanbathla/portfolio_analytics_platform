@@ -4,7 +4,7 @@ COPY frontend/package*.json ./
 RUN npm ci
 COPY frontend ./
 ENV NEXT_PUBLIC_API_URL=http://localhost:8000
-RUN npm run build
+RUN mkdir -p public && npm run build
 FROM node:20-alpine
 WORKDIR /app
 COPY --from=build /app/.next ./.next
