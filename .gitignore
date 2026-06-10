@@ -8,3 +8,4 @@ backend/artifacts/*.keras
 node_modules/
 .next/
 .DS_Store
+.claude/
