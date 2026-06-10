@@ -206,5 +206,12 @@
       }
     }
   },
-  "best_regressor": "lasso"
+  "best_regressor": "lasso",
+  "api_latency_ms": {
+    "predict_p50_ms": 4.344811997725628,
+    "predict_p95_ms": 4.805999703239649,
+    "metrics_p50_ms": 0.8583125018049031,
+    "metrics_p95_ms": 0.9307277548941782,
+    "samples": 200
+  }
 }
