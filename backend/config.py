@@ -5,7 +5,7 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 ARTIFACTS_DIR = REPO_ROOT / "backend" / "artifacts"
 ARTIFACTS_DIR.mkdir(parents=True, exist_ok=True)
 
-# data window
+# data window - frozen on purpose so the training set is reproducible
 START_DATE = os.getenv("START_DATE", "2015-01-01")
 END_DATE = os.getenv("END_DATE", "2024-12-31")
 

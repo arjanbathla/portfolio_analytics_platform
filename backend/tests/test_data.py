@@ -15,6 +15,18 @@ def test_cache_roundtrip(tmp_path, monkeypatch):
     assert list(out.columns) == data.COLUMNS
     assert len(out) == 1
 
+def test_download_flattens_and_writes(tmp_path, monkeypatch):
+    # mock yfinance so we cover the download -> flatten -> write path offline
+    cols = pd.MultiIndex.from_product([["Open", "High", "Low", "Close", "Volume"], ["X"]])
+    raw = pd.DataFrame([[10, 12, 9, 11, 1000]], columns=cols,
+                       index=pd.to_datetime(["2020-01-02"]))
+    monkeypatch.setattr(data.yf, "download", lambda *a, **k: raw)
+    p = tmp_path / "ohlcv_X.parquet"
+    monkeypatch.setattr(data, "_cache_path", lambda t: str(p))
+    out = data.get_ohlcv("X", use_cache=False)
+    assert list(out.columns) == data.COLUMNS
+    assert p.exists()  # cache was written
+
 @pytest.mark.live
 def test_live_download():
     df = data.get_ohlcv("AAPL", start="2023-01-01", end="2023-02-01", use_cache=False)

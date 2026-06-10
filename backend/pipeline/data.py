@@ -12,7 +12,8 @@ def get_ohlcv(ticker: str, start: str = START_DATE, end: str = END_DATE,
     path = _cache_path(ticker)
     if use_cache:
         try:
-            return pd.read_parquet(path)
+            cached = pd.read_parquet(path)
+            return cached.loc[start:end]  # honour requested window even on cache hit
         except (FileNotFoundError, OSError):
             pass
     df = yf.download(ticker, start=start, end=end, auto_adjust=True,
@@ -23,7 +24,7 @@ def get_ohlcv(ticker: str, start: str = START_DATE, end: str = END_DATE,
         df.columns = df.columns.get_level_values(0)
     df = df[COLUMNS].copy()
     df.index.name = "Date"
-    df.to_parquet(path)
+    df.to_parquet(path)  # always refresh the cache after a download
     return df
 
 def load_all(tickers: list[str]) -> dict[str, pd.DataFrame]:
