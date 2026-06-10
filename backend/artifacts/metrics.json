@@ -1,0 +1,180 @@
+{
+  "generated_at": "2026-06-10T02:51:34",
+  "config": {
+    "return_horizon": 1,
+    "downturn_horizon": 5,
+    "downturn_threshold": -0.02,
+    "cv_splits": 5,
+    "n_rows": 71367,
+    "n_tickers": 29
+  },
+  "regression": {
+    "linear": {
+      "r2": -0.008701318247517742,
+      "mae": 0.013184535113754687,
+      "rmse": 0.020200009095032823
+    },
+    "ridge": {
+      "r2": -0.006499587474362434,
+      "mae": 0.013165359583295483,
+      "rmse": 0.020181608585000163
+    },
+    "lasso": {
+      "r2": -0.003686863181382094,
+      "mae": 0.013132259259274762,
+      "rmse": 0.020157396828624205
+    },
+    "naive": {
+      "r2": -0.0028759059287572163,
+      "mae": 0.013115844513828547,
+      "rmse": 0.020146537532054976
+    }
+  },
+  "downturn": {
+    "class_balance": 0.20981686213516051,
+    "best_model": "random_forest",
+    "models": {
+      "xgboost": {
+        "precision": 0.3158202364927626,
+        "recall": 0.02130766083851759,
+        "pr_auc": 0.25267020314664906,
+        "positive_rate": 0.21535227845972763
+      },
+      "lightgbm": {
+        "precision": 0.2936480066931854,
+        "recall": 0.034477318444134715,
+        "pr_auc": 0.24276646293234166,
+        "positive_rate": 0.21535227845972763
+      },
+      "random_forest": {
+        "precision": 0.2624275332495297,
+        "recall": 0.4125149031089186,
+        "pr_auc": 0.2532450011540046,
+        "positive_rate": 0.21535227845972763
+      }
+    }
+  },
+  "forecast": {
+    "MSFT": {
+      "naive": {
+        "mae": 12.12982889811198,
+        "beats_naive": false
+      },
+      "arima": {
+        "mae": 12.201006187143244,
+        "beats_naive": false,
+        "available": true,
+        "error": null
+      },
+      "sarima": {
+        "mae": 12.256598942985105,
+        "beats_naive": false,
+        "available": true,
+        "error": null
+      },
+      "prophet": {
+        "mae": null,
+        "beats_naive": null,
+        "available": false,
+        "error": null
+      },
+      "lstm": {
+        "mae": null,
+        "beats_naive": null,
+        "available": false,
+        "error": null
+      }
+    },
+    "NVDA": {
+      "naive": {
+        "mae": 8.175552876790364,
+        "beats_naive": false
+      },
+      "arima": {
+        "mae": 8.163532734691948,
+        "beats_naive": true,
+        "available": true,
+        "error": null
+      },
+      "sarima": {
+        "mae": 8.036379828759097,
+        "beats_naive": true,
+        "available": true,
+        "error": null
+      },
+      "prophet": {
+        "mae": null,
+        "beats_naive": null,
+        "available": false,
+        "error": null
+      },
+      "lstm": {
+        "mae": null,
+        "beats_naive": null,
+        "available": false,
+        "error": null
+      }
+    },
+    "AMZN": {
+      "naive": {
+        "mae": 11.441000366210938,
+        "beats_naive": false
+      },
+      "arima": {
+        "mae": 11.433977726972834,
+        "beats_naive": true,
+        "available": true,
+        "error": null
+      },
+      "sarima": {
+        "mae": 11.450599924840477,
+        "beats_naive": false,
+        "available": true,
+        "error": null
+      },
+      "prophet": {
+        "mae": null,
+        "beats_naive": null,
+        "available": false,
+        "error": null
+      },
+      "lstm": {
+        "mae": null,
+        "beats_naive": null,
+        "available": false,
+        "error": null
+      }
+    },
+    "GOOGL": {
+      "naive": {
+        "mae": 10.064685567220051,
+        "beats_naive": false
+      },
+      "arima": {
+        "mae": 10.01992583129307,
+        "beats_naive": true,
+        "available": true,
+        "error": null
+      },
+      "sarima": {
+        "mae": 10.033120022031893,
+        "beats_naive": true,
+        "available": true,
+        "error": null
+      },
+      "prophet": {
+        "mae": null,
+        "beats_naive": null,
+        "available": false,
+        "error": null
+      },
+      "lstm": {
+        "mae": null,
+        "beats_naive": null,
+        "available": false,
+        "error": null
+      }
+    }
+  },
+  "best_regressor": "lasso"
+}
