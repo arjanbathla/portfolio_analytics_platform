@@ -62,13 +62,17 @@ def evaluate_forecasts(series, horizon=30):
         "lstm": lambda: forecast_lstm(train, horizon),
     }
     for name, fn in candidates.items():
+        err = None
         try:
             pred = fn()
-        except Exception as e:
-            print(f"{name} failed: {e}"); pred = None
+        except Exception as e:  # a model that errors is different from one not installed
+            print(f"{name} failed: {e}")
+            pred, err = None, str(e)
         if pred is None:
-            out[name] = {"mae": None, "beats_naive": None, "available": False}
+            # available False = library not installed (err None) OR it errored (err set)
+            out[name] = {"mae": None, "beats_naive": None, "available": False, "error": err}
             continue
         m = mae(test, pred)
-        out[name] = {"mae": float(m), "beats_naive": bool(m < naive_mae), "available": True}
+        out[name] = {"mae": float(m), "beats_naive": bool(m < naive_mae),
+                     "available": True, "error": None}
     return out
