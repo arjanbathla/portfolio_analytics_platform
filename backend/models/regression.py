@@ -24,7 +24,8 @@ def make_regressors():
     ]
 
 def evaluate_regressors(X, y, n_splits=5):
-    report = {m.name: {"r2": [], "mae": [], "rmse": []} for m in make_regressors()}
+    names = [m.name for m in make_regressors()]
+    report = {n: {"r2": [], "mae": [], "rmse": []} for n in names}
     naive_acc = {"r2": [], "mae": [], "rmse": []}
     for tr, te in walk_forward_splits(len(X), n_splits):
         for m in make_regressors():

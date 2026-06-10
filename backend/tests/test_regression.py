@@ -13,4 +13,4 @@ def test_evaluate_returns_metrics_and_naive():
     report = evaluate_regressors(X, y, n_splits=3)
     assert "naive" in report
     for k in ("linear", "ridge", "lasso", "naive"):
-        assert "r2" in report[k] and "mae" in report[k]
+        assert {"r2", "mae", "rmse"}.issubset(report[k])

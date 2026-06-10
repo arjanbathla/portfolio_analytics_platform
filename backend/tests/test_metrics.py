@@ -14,4 +14,4 @@ def test_classification_report_pr_keys():
     y = np.array([0, 1, 0, 1])
     proba = np.array([0.1, 0.9, 0.2, 0.8])
     r = classification_report_pr(y, proba, threshold=0.5)
-    assert {"precision", "recall", "pr_auc", "positive_rate"}.issubset(r)
+    assert {"precision", "recall", "f1", "pr_auc", "positive_rate", "pr_curve"}.issubset(r)
