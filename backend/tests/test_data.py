@@ -28,7 +28,9 @@ def test_download_flattens_and_writes(tmp_path, monkeypatch):
     assert p.exists()  # cache was written
 
 @pytest.mark.live
-def test_live_download():
+def test_live_download(tmp_path, monkeypatch):
+    # write to a temp cache so the live download never clobbers the real parquet cache
+    monkeypatch.setattr(data, "_cache_path", lambda t: str(tmp_path / f"ohlcv_{t}.parquet"))
     df = data.get_ohlcv("AAPL", start="2023-01-01", end="2023-02-01", use_cache=False)
     assert not df.empty
     assert set(data.COLUMNS).issubset(df.columns)
