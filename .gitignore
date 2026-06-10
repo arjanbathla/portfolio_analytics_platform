@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+backend/artifacts/*.parquet
+backend/artifacts/*.pkl
+backend/artifacts/*.keras
+node_modules/
+.next/
+.DS_Store
