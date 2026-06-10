@@ -25,7 +25,7 @@ def test_no_lookahead_features_use_only_past():
     df2 = df.copy()
     df2.iloc[-1, df2.columns.get_loc("Close")] = 999.0
     f_mod = add_features(df2)
-    t = len(df) - 3
+    t = len(df) - 2  # even the row right before the mutated one must be unaffected
     common = [c for c in FEATURE_COLS if c in f_full.columns]
     pd.testing.assert_series_equal(
         f_full[common].iloc[t], f_mod[common].iloc[t], check_names=False)

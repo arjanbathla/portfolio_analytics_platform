@@ -20,5 +20,7 @@ def build_panel(tickers: list[str] | None = None) -> pd.DataFrame:
             frames.append(build_ticker(t))
         except Exception as e:
             print(f"skip {t}: {e}")
+    if not frames:
+        return pd.DataFrame()
     panel = pd.concat(frames).sort_index()
     return panel

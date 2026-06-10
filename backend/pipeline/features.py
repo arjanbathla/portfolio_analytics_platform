@@ -31,7 +31,7 @@ def _atr(df: pd.DataFrame, n: int = 14) -> pd.Series:
 def add_features(df: pd.DataFrame) -> pd.DataFrame:
     out = df.copy()
     close = out["Close"]
-    ret = close.pct_change()
+    ret = close.pct_change(fill_method=None)  # don't forward-fill gaps into fake 0% returns
 
     for w in (5, 10, 20, 50):
         out[f"sma_{w}"] = close.rolling(w).mean()
@@ -52,8 +52,8 @@ def add_features(df: pd.DataFrame) -> pd.DataFrame:
     out["mom_10"] = close - close.shift(10)
 
     out["ret_lag_1"] = ret
-    out["ret_lag_5"] = close.pct_change(5)
-    out["ret_lag_10"] = close.pct_change(10)
+    out["ret_lag_5"] = close.pct_change(5, fill_method=None)
+    out["ret_lag_10"] = close.pct_change(10, fill_method=None)
 
     vol = out["Volume"]
     out["vol_z_20"] = (vol - vol.rolling(20).mean()) / vol.rolling(20).std()
