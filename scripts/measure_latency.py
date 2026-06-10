@@ -23,10 +23,12 @@ def measure(n=200):
         out[f"{label}_p95_ms"] = float(np.percentile(times, 95))
     path = ARTIFACTS_DIR / "metrics.json"
     metrics = json.loads(path.read_text())
-    metrics["api_latency_ms"] = out
-    metrics["api_latency_ms"]["samples"] = n
+    out["samples"] = n
+    # NOT real network latency: in-process TestClient, no TCP/socket round-trip
+    out["method"] = "in-process TestClient (ASGI handler time, excludes network/TCP overhead)"
+    metrics["handler_latency_ms"] = out
     path.write_text(json.dumps(metrics, indent=2))
-    print("latency:", out)
+    print("handler latency:", out)
     return out
 
 if __name__ == "__main__":

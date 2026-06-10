@@ -33,3 +33,8 @@ def test_portfolio_endpoint():
     r = client.post("/portfolio", json={"tickers": ["AAPL", "MSFT"]})
     assert r.status_code == 200
     assert r.json()["n"] == 2
+
+def test_unknown_ticker_404_with_latency_header():
+    r = client.get("/predict/NOTREAL")
+    assert r.status_code == 404
+    assert "X-Process-Time-ms" in r.headers  # header on non-200 too

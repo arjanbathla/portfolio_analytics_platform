@@ -213,5 +213,13 @@
     "metrics_p50_ms": 0.8583125018049031,
     "metrics_p95_ms": 0.9307277548941782,
     "samples": 200
+  },
+  "handler_latency_ms": {
+    "predict_p50_ms": 4.350312505266629,
+    "predict_p95_ms": 4.924910100817213,
+    "metrics_p50_ms": 0.8607085037510842,
+    "metrics_p95_ms": 0.9214958496158941,
+    "samples": 200,
+    "method": "in-process TestClient (ASGI handler time, excludes network/TCP overhead)"
   }
 }

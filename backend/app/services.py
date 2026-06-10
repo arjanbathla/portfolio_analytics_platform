@@ -34,11 +34,24 @@ _load()
 def list_tickers():
     return get_tickers()
 
+def known_ticker(ticker):
+    return ticker.upper() in set(get_tickers())
+
+def regressor_available():
+    return _reg is not None
+
+def classifier_available():
+    return _clf is not None
+
 def get_metrics():
     return _metrics or {}
 
 def _latest_features(ticker):
-    df = add_features(get_ohlcv(ticker)).dropna(subset=FEATURE_COLS)
+    try:
+        df = add_features(get_ohlcv(ticker)).dropna(subset=FEATURE_COLS)
+    except Exception as e:
+        print("no data for", ticker, e)
+        return None, None
     if df.empty:
         return None, None
     return df[FEATURE_COLS].to_numpy()[-1:], df.index[-1]
@@ -57,7 +70,11 @@ def predict_return(ticker):
 def predict_history(ticker, n=120):
     if _reg is None:
         return None
-    df = build_ticker(ticker)
+    try:
+        df = build_ticker(ticker)
+    except Exception as e:
+        print("no data for", ticker, e)
+        return None
     if df.empty:
         return None
     tail = df.tail(n)
@@ -84,7 +101,11 @@ def forecast(ticker, model="arima", horizon=30):
            "prophet": forecast_prophet, "lstm": forecast_lstm}
     if model not in fns:
         return None
-    close = get_ohlcv(ticker)["Close"]
+    try:
+        close = get_ohlcv(ticker)["Close"]
+    except Exception as e:
+        print("no data for", ticker, e)
+        return {"ticker": ticker, "model": model, "available": False}
     series = close.to_numpy()
     try:
         pred = fns[model](series, horizon)
@@ -128,6 +149,9 @@ def ticker_info(ticker):
         info = yf.Ticker(ticker).info
     except Exception as e:
         return {"ticker": ticker, "available": False, "error": str(e)}
+    if not info or info.get("marketCap") is None:
+        return {"ticker": ticker, "available": False,
+                "caveat": "no snapshot fundamentals returned for this symbol"}
     return {"ticker": ticker, "available": True,
             "pe_ratio": info.get("trailingPE"),
             "market_cap": info.get("marketCap"),

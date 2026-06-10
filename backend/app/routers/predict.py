@@ -4,14 +4,20 @@ router = APIRouter()
 
 @router.get("/predict/{sym}")
 def predict(sym: str):
-    out = services.predict_return(sym.upper())
+    sym = sym.upper()
+    if not services.known_ticker(sym):
+        raise HTTPException(404, f"unknown ticker: {sym}")
+    out = services.predict_return(sym)
     if out is None:
-        raise HTTPException(503, "regressor unavailable or no data")
+        raise HTTPException(503, "regressor unavailable")
     return out
 
 @router.get("/predict/{sym}/history")
 def predict_history(sym: str, n: int = 120):
-    out = services.predict_history(sym.upper(), n)
+    sym = sym.upper()
+    if not services.known_ticker(sym):
+        raise HTTPException(404, f"unknown ticker: {sym}")
+    out = services.predict_history(sym, n)
     if out is None:
-        raise HTTPException(503, "regressor unavailable or no data")
+        raise HTTPException(503, "regressor unavailable")
     return out

@@ -4,7 +4,10 @@ router = APIRouter()
 
 @router.get("/downturn/{sym}")
 def downturn(sym: str):
-    out = services.predict_downturn(sym.upper())
+    sym = sym.upper()
+    if not services.known_ticker(sym):
+        raise HTTPException(404, f"unknown ticker: {sym}")
+    out = services.predict_downturn(sym)
     if out is None:
-        raise HTTPException(503, "classifier unavailable or no data")
+        raise HTTPException(503, "classifier unavailable")
     return out
