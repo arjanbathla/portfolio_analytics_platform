@@ -24,6 +24,8 @@ def tune(name, estimator, X, y, n_splits=3):
         "lightgbm": {"num_leaves": [15, 31, 63], "learning_rate": [0.03, 0.05, 0.1]},
         "random_forest": {"max_depth": [6, 8, 12], "n_estimators": [200, 400]},
     }
+    if name not in grids:
+        raise ValueError(f"unknown classifier: {name!r}")
     search = RandomizedSearchCV(
         estimator, grids[name], n_iter=4, scoring="average_precision",
         cv=TimeSeriesSplit(n_splits=n_splits), random_state=0, n_jobs=1)
